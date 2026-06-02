@@ -1,0 +1,514 @@
+﻿:root {
+  --bg-dark: #081225;
+  --bg-mid: #102645;
+  --bg-teal: #0f5676;
+
+  --accent-blue: #25b7ff;
+  --text-primary: #ffffff;
+  --text-secondary: #8fa8c5;
+
+  --border: rgba(255, 255, 255, 0.12);
+}
+[data-theme="light"] {
+  --bg-dark: #f4f8ff;
+  --bg-mid: #e8f1ff;
+  --bg-teal: #dbeafe;
+
+  --accent-blue: #2563eb;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+
+  --border: rgba(0, 0, 0, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+.app {
+  min-height: 100vh;
+  padding: clamp(18px, 4vw, 32px) 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+
+
+.container h1 {
+  margin: 0;
+  color: var(--accent-blue);
+  font-size: clamp(2rem, 5vw, 2.6rem);
+}
+
+.subtitle {
+  margin: 12px 0 24px;
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.subform,
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.inline-form {
+  margin-bottom: 0;
+}
+
+.inline-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.country-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+
+.country-header,
+.state-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.country-header strong {
+  margin: 0;
+  color: var(--accent-blue);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.header-actions,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.state-list {
+  margin-top: 20px;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent-blue);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-mid), var(--bg-teal));
+  color: var(--text-primary);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.container {
+  width: min(92%, 880px);
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 32px);
+  background: rgba(8, 18, 36, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="light"] .container {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.country {
+  background: rgba(10, 20, 40, 0.96);
+}
+
+[data-theme="light"] .country {
+  background: #ffffff;
+}
+
+.state {
+  background: rgba(19, 35, 63, 0.95);
+}
+
+[data-theme="light"] .state {
+  background: #f8fafc;
+}
+
+[data-theme="light"] .state-header span,
+[data-theme="light"] .city-row span {
+  color: #111827;
+}
+
+[data-theme="light"] .city-row {
+  background: #eef4ff;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] input,
+[data-theme="light"] textarea {
+  background: #ffffff;
+}
+
+.state-header span {
+  margin: 0;
+  color: #f1f7ff;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+}
+
+.city-list {
+  margin-top: 16px;
+  padding-left: 10px;
+}
+
+.city-list ul {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.city-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(14, 27, 51, 0.96);
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.city-row span {
+  color: #f4faff;
+  word-break: break-word;
+}
+
+.empty-state,
+.empty-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Inputs */
+input,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  font-size: clamp(0.95rem, 1vw, 1rem);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: rgba(37, 183, 255, 0.75);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Buttons */
+button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+
+  background: #24344d;
+  color: white;
+
+  font-size: clamp(0.95rem, 1vw, 1rem);
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  width: 0;
+  height: 0;
+
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+
+  transition:
+    width 0.45s ease,
+    height 0.45s ease;
+
+  z-index: -1;
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+button:hover::before {
+  width: 380px;
+  height: 380px;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(37, 183, 255, 0.45);
+  outline-offset: 3px;
+}
+
+.small {
+  min-height: 38px;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+}
+
+/* Add Country / Save Country */
+.add-country-btn {
+  background: #1f4fff;
+  border-color: #3b82f6;
+  box-shadow: 0 8px 22px rgba(37, 183, 255, 0.25);
+}
+
+.add-country-btn::before {
+  background: radial-gradient(
+    circle,
+    #6fd6ff 0%,
+    #3b82f6 35%,
+    #5c73ff 70%,
+    #1f4fff 100%
+  );
+}
+
+.add-country-btn:hover {
+  box-shadow:
+    0 0 25px rgba(59, 130, 246, 0.6),
+    0 0 50px rgba(59, 130, 246, 0.3);
+}
+
+/* Edit */
+.edit-btn {
+  background: #24476b;
+  border-color: #3b82f6;
+}
+
+.edit-btn::before {
+  background: radial-gradient(
+    circle,
+    #93c5fd 0%,
+    #60a5fa 30%,
+    #3b82f6 65%,
+    #24476b 100%
+  );
+}
+
+.edit-btn:hover {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+}
+
+/* Add State */
+.add-state-btn {
+  background: #0f766e;
+  border-color: #14b8a6;
+}
+
+.add-state-btn::before {
+  background: radial-gradient(
+    circle,
+    #99f6e4 0%,
+    #5eead4 30%,
+    #14b8a6 65%,
+    #0f766e 100%
+  );
+}
+
+.add-state-btn:hover {
+  box-shadow: 0 0 25px rgba(20, 184, 166, 0.6);
+}
+
+/* Add City */
+.add-city-btn {
+  background: #166534;
+  border-color: #22c55e;
+}
+
+.add-city-btn::before {
+  background: radial-gradient(
+    circle,
+    #bbf7d0 0%,
+    #86efac 30%,
+    #22c55e 65%,
+    #166534 100%
+  );
+}
+
+.add-city-btn:hover {
+  box-shadow: 0 0 25px rgba(34, 197, 94, 0.6);
+}
+
+/* Delete */
+.delete {
+  background: #991b1b;
+  border-color: #ef4444;
+}
+
+.delete::before {
+  background: radial-gradient(
+    circle,
+    #fecdd3 0%,
+    #fb7185 30%,
+    #ef4444 65%,
+    #991b1b 100%
+  );
+}
+
+.delete:hover {
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.7);
+}
+
+/* Cancel / Secondary */
+.secondary-button {
+  background: #374151;
+  border-color: #6b7280;
+  color: white;
+}
+
+.secondary-button::before {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #d1d5db 30%,
+    #9ca3af 65%,
+    #374151 100%
+  );
+}
+
+.secondary-button:hover {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+  color: black;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.theme-toggle {
+  
+  background: linear-gradient(
+    135deg,
+    #25b7ff,
+    #5c73ff
+  );
+
+  border: none;
+
+  color: white;
+
+  min-width: 120px;
+}
+
+.theme-toggle::before {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #93c5fd 35%,
+    #3b82f6 70%,
+    #1f4fff 100%
+  );
+}
+
+.theme-toggle:hover {
+  color: black;
+  box-shadow:
+    0 0 25px rgba(37, 183, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .country-header,
+  .state-header,
+  .header-actions,
+  .controls,
+  .subform,
+  .inline-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .city-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 479px) {
+  .container {
+    width: min(96%, 100%);
+    padding: 14px;
+  }
+
+  .country {
+    padding: 16px;
+  }
+
+  .state {
+    padding: 12px;
+  }
+}
